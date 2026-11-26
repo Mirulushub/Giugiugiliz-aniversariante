@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Aniversário, Giuliana! 🎂</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--roxo:#4b1d7a;--rosa:#ff3d9a;--amarelo:#ffd93d;--azul:#2ec5ff;--verde:#3ee08f;--laranja:#ff8a3d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;color:var(--roxo);min-height:100vh;overflow-x:hidden;
+    background:linear-gradient(-45deg,var(--c1,#ff3d9a),var(--c2,#8a4dff),var(--c3,#2ec5ff),var(--c4,#ffd93d));
+    background-size:400% 400%;animation:fundo 12s ease infinite;
+  }
+  @keyframes fundo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  h1,h2,.btn,.selo{font-family:'Baloo 2','Nunito',system-ui,sans-serif}
+
+  #flutuantes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  #flutuantes span{position:absolute;bottom:-60px;animation:subir linear infinite;opacity:.85}
+  @keyframes subir{to{transform:translateY(-120vh) rotate(360deg)}}
+
+  main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+  .cartao{
+    width:100%;max-width:720px;background:rgba(255,255,255,.95);border-radius:32px;padding:28px 24px;text-align:center;
+    border:6px solid var(--amarelo);box-shadow:0 0 0 6px var(--rosa),0 24px 60px rgba(40,0,80,.35);
+    animation:entrar .55s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes entrar{from{opacity:0;transform:translateY(40px) scale(.9)}}
+
+  h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:12px 0;
+    background:linear-gradient(90deg,var(--rosa),#8a4dff,var(--azul),var(--rosa));background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:fundo 5s linear infinite}
+  h2{font-size:clamp(1.4rem,5vw,2rem);line-height:1.2;margin:14px 0 18px}
+  .sub{font-size:clamp(1.1rem,4.5vw,1.5rem);font-weight:800;margin-bottom:16px}
+  .emojis{font-size:clamp(2.4rem,10vw,3.6rem);animation:pular 1.8s ease-in-out infinite}
+  @keyframes pular{50%{transform:translateY(-10px) rotate(3deg)}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+  .chip{padding:7px 14px;border-radius:99px;font-weight:800;font-size:.9rem;background:var(--amarelo)}
+  .chip:nth-child(2){background:var(--azul)}.chip:nth-child(3){background:var(--verde)}
+  .caixa-info{background:#fff3fa;border:3px dashed var(--rosa);border-radius:18px;padding:12px 14px;margin:14px 0;font-size:.98rem}
+
+  .btn{border:0;cursor:pointer;border-radius:99px;font-size:1.35rem;font-weight:800;padding:12px 38px;color:#fff;
+    background:linear-gradient(135deg,var(--rosa),var(--laranja));box-shadow:0 7px 0 #b5176a;transition:transform .15s}
+  .btn:hover{transform:translateY(-3px) scale(1.04)}
+  .btn:active{transform:translateY(5px);box-shadow:0 2px 0 #b5176a}
+  .btn.sec{background:linear-gradient(135deg,#8a4dff,var(--azul));box-shadow:0 7px 0 #4b1d7a;font-size:1.05rem;padding:10px 24px}
+  .btn:disabled{filter:grayscale(1);opacity:.45;cursor:not-allowed;transform:none}
+
+  .selo{display:inline-block;background:var(--roxo);color:#fff;border-radius:99px;padding:5px 18px;font-size:1rem}
+  .barra{height:18px;background:#eadcff;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+  .barra i{display:block;height:100%;border-radius:99px;transition:width .6s;
+    background:repeating-linear-gradient(45deg,var(--rosa) 0 12px,var(--laranja) 12px 24px)}
+
+  .opcoes{display:grid;gap:14px}
+  .opcao{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;font:800 1.05rem 'Nunito',system-ui,sans-serif;
+    color:var(--roxo);border:4px solid transparent;border-radius:20px;padding:13px 14px;transition:transform .15s}
+  .opcao:nth-child(1){background:#ffe0f0}.opcao:nth-child(2){background:#dcf4ff}
+  .opcao:nth-child(3){background:#fff3c4}.opcao:nth-child(4){background:#dbfbe9}
+  .opcao:hover{transform:scale(1.025) rotate(-.4deg)}
+  .opcao b{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:1.2rem}
+  .opcao.marcada{border-color:var(--roxo);box-shadow:0 0 0 4px var(--amarelo)}
+  .opcao.marcada b{background:var(--roxo);color:#fff}
+  button:focus-visible{outline:4px solid var(--roxo);outline-offset:3px}
+
+  #reacao{min-height:76px;display:flex;align-items:center;justify-content:center}
+  .nav{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+
+  .presente-area{margin:20px 0}
+  .presente{background:none;border:0;cursor:pointer;font-family:'Baloo 2',system-ui,sans-serif;color:var(--rosa);font-size:1.6rem;font-weight:800}
+  .presente span{display:block;font-size:clamp(6rem,28vw,9rem);line-height:1.2;animation:pulsar 1s ease-in-out infinite;
+    filter:drop-shadow(0 0 22px var(--amarelo))}
+  @keyframes pulsar{50%{transform:scale(1.22)}}
+  .revelado{animation:entrar .8s cubic-bezier(.2,1.6,.4,1)}
+  .revelado svg,.revelado img{width:100%;max-width:480px;height:auto;border-radius:24px;border:6px solid var(--rosa)}
+  .cor{color:#000}
+  .teamo{font-size:clamp(2.6rem,12vw,4.5rem)}
+
+  details{margin:16px 0;text-align:left}
+  summary{cursor:pointer;font-weight:800;text-align:center}
+  .traco{margin:10px 0}.traco .barra{margin:4px 0}
+
+  #confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div id="flutuantes" aria-hidden="true"></div>
+<canvas id="confete" aria-hidden="true"></canvas>
+<main><section class="cartao" id="tela" aria-live="polite"></section></main>
+
+<script>
+/* ============ BASE DE CONHECIMENTO (edite os textos aqui) ============
+   Cada opção tem: texto, reação e os pontos que dá a cada perfil.
+   Perfis: c = caos gamer | a = amizade | d = dedicação | o = orgulho  */
+const PERGUNTAS = [
+  { tema:"🎮 League of Legends", emojis:"⚔️🧙‍♀️🏆", cores:["#2b1b6b","#2ec5ff","#8a4dff","#3ee08f"],
+    texto:"No League of Legends, o que a giugiugiliz mais costuma fazer?",
+    opcoes:[
+      {t:"Trolar e morrer de propósito", r:"Tela cinza como estilo de vida? 💀", p:{c:3}},
+      {t:"Roubar as kills do coleguinha", r:"Alerta de ladra de kill! 🚨", p:{c:2}},
+      {t:"Carregar o time solo", r:"Coluna aguentando o time inteiro 💪", p:{d:3}},
+      {t:"Se divertir com os amigos", r:"O verdadeiro prêmio é a call 🥹", p:{a:3}}]},
+  { tema:"🕹️ Biblioteca de jogos", emojis:"🎯🃏👾", cores:["#ff8a3d","#ff3d9a","#ffd93d","#8a4dff"],
+    texto:"Quais jogos a Giugiugiliz costuma jogar com seus amigos?",
+    opcoes:[
+      {t:"League of Legends, Overwatch, Fortnite e Roblox", r:"Currículo gamer respeitável 😎", p:{a:2,d:1}},
+      {t:"League of Legends, Clash Royale e GTA RP", r:"Da torre ao RP, sem escalas 🏰", p:{a:2}},
+      {t:"Jogo de aposta, bets e tigrinho", r:"O sistema especialista está preocupado 🐯", p:{c:3}},
+      {t:"Jogos de menina do Click Jogos, jogos de tiro e matança (uma menina equilibrada), jogos como Uno e bingo com os veinhos do asilo", r:"Versatilidade nível lendário 👵🔫💅", p:{c:2,a:1}}]},
+  { tema:"⏰ Tempo livre", emojis:"🛋️💼😤", cores:["#00a6a6","#3ee08f","#2ec5ff","#ffd93d"],
+    texto:"O que a Giu costuma fazer nos tempos livres?",
+    opcoes:[
+      {t:"Se divertir se estressando nos joguinhos", r:"Relaxar passando raiva: um clássico 🤬✨", p:{c:3}},
+      {t:"Trabalho (ela é muito esforçada)", r:"CLT lendária detectada 👩‍💻", p:{d:3}},
+      {t:"Nada, ela não tem tempo livre", r:"Agenda mais lotada que fila ranqueada 📅", p:{d:2}}]},
+  { tema:"🗡️ O caso do Pentakill", emojis:"🕵️‍♀️🔪5️⃣", cores:["#c9184a","#ff3d9a","#8a4dff","#ff8a3d"],
+    texto:"A Giu já roubou o penta dos coleguinhas nos jogos online?",
+    opcoes:[
+      {t:"Sim, ela faz isso sempre", r:"Sem remorso nenhum 😈", p:{c:3}},
+      {t:"Não, eles que roubam as kills dela", r:"Justiça pela Giu! ⚖️", p:{a:2,o:1}},
+      {t:"Não, até porque ela passa fome a partida toda", r:"Alguém manda um farm pra essa menina 🍽️", p:{c:1,a:1}},
+      {t:"Sim, mas de maneira ponderada e discreta", r:"Crime com elegância 🎩", p:{c:2,d:1}}]},
+  { tema:"💖 Quem é a Giu", emojis:"👑🌟🫶", cores:["#ff3d9a","#ffd93d","#ff8a3d","#2ec5ff"],
+    texto:"Como você descreveria a giugiugiliz?",
+    opcoes:[
+      {t:"Uma verdadeira amiga confiável e divertida", r:"Amizade de ouro 🥇", p:{a:3}},
+      {t:"Uma companheira esforçada e dedicada", r:"Dedicação que inspira 🌱", p:{d:3}},
+      {t:"Um orgulho pra aqueles que a amam", r:"Chega a dar um quentinho 🥰", p:{o:3}},
+      {t:"Todas as outras :)", r:"O sistema concorda totalmente! 💯", p:{a:2,d:2,o:2}}]}
+];
+const PERFIS = {
+  c:{nome:"😈 Caos gamer", laudo:"Giu em modo caos: diverte, apronta e deixa toda partida inesquecível."},
+  a:{nome:"🤝 Amizade", laudo:"Giu é a amiga que transforma qualquer jogo em um bom momento."},
+  d:{nome:"💪 Dedicação", laudo:"Giu é esforçada de verdade: no jogo, no trabalho e com quem ama."},
+  o:{nome:"🏆 Orgulho", laudo:"Giu é motivo de orgulho pra todo mundo que está por perto."}
+};
+
+const tela = document.getElementById("tela");
+let respostas = [];
+
+function cores(c){ c.forEach((cor,i)=>document.body.style.setProperty("--c"+(i+1),cor)); }
+function mostrar(html){
+  tela.style.animation="none"; void tela.offsetWidth; tela.style.animation="";
+  tela.innerHTML=html; scrollTo(0,0);
+}
+
+function intro(){
+  respostas=[]; pararConfete(); cores(["#ff3d9a","#8a4dff","#2ec5ff","#ffd93d"]);
+  mostrar(`
+    <div class="emojis">🎈🎂🎉</div>
+    <h1>Feliz Aniversário, Giuliana!</h1>
+    <p class="sub">Você conhece bem a giugiugiliz??</p>
+    <div class="chips"><span class="chip">❓ 5 perguntas</span><span class="chip">🧠 Sistema especialista</span><span class="chip">🎁 Surpresa no final</span></div>
+    <p class="caixa-info">Responda com sinceridade. No fim, o sistema analisa suas respostas e libera um presente especial 👀</p>
+    <button class="btn" id="ir">Começar 🚀</button>`);
+  document.getElementById("ir").onclick=()=>pergunta(0);
+}
+
+function pergunta(n){
+  const q=PERGUNTAS[n]; cores(q.cores);
+  mostrar(`
+    <span class="selo">Pergunta ${n+1} de ${PERGUNTAS.length}</span>
+    <div class="barra"><i style="width:${(n+1)/PERGUNTAS.length*100}%"></i></div>
+    <div class="chips"><span class="chip">${q.tema}</span></div>
+    <div class="emojis">${q.emojis}</div>
+    <h2>${q.texto}</h2>
+    <div class="opcoes">${q.opcoes.map((o,i)=>`<button class="opcao" data-i="${i}" aria-pressed="false"><b>${"ABCD"[i]}</b><span>${o.t}</span></button>`).join("")}</div>
+    <div id="reacao"></div>
+    <div class="nav">
+      <button class="btn sec" id="voltar">⬅ Voltar</button>
+      <button class="btn" id="avancar" disabled>${n===PERGUNTAS.length-1?"Ver surpresa 🎁":"Próxima ➡"}</button>
+    </div>`);
+  const botoes=[...tela.querySelectorAll(".opcao")];
+  function marcar(i){
+    respostas[n]=i;
+    botoes.forEach((b,j)=>{b.classList.toggle("marcada",i===j);b.setAttribute("aria-pressed",i===j);});
+    document.getElementById("reacao").innerHTML=`<p class="caixa-info">${q.opcoes[i].r}</p>`;
+    document.getElementById("avancar").disabled=false;
+  }
+  botoes.forEach(b=>b.onclick=()=>marcar(+b.dataset.i));
+  if(respostas[n]!==undefined) marcar(respostas[n]);
+  document.getElementById("voltar").onclick=()=>n?pergunta(n-1):intro();
+  document.getElementById("avancar").onclick=()=>n<PERGUNTAS.length-1?pergunta(n+1):final();
+}
+
+/* ============ MOTOR DE INFERÊNCIA ============
+   Soma os pontos de cada resposta e escolhe o perfil mais forte. */
+function inferir(){
+  const total={c:0,a:0,d:0,o:0};
+  respostas.forEach((r,n)=>{for(const [k,v] of Object.entries(PERGUNTAS[n].opcoes[r].p)) total[k]+=v;});
+  const soma=Object.values(total).reduce((s,v)=>s+v,0);
+  const ordem=Object.keys(total).sort((x,y)=>total[y]-total[x]);
+  return {total,soma,ordem};
+}
+
+function final(){
+  cores(["#ff3d9a","#ffd93d","#3ee08f","#8a4dff"]);
+  const {total,soma,ordem}=inferir();
+  mostrar(`
+    <div class="emojis">🥳🎊💖</div>
+    <h1>Feliz aniversário, Giuliana!<br>Nós te amamos <span class="cor">💕</span></h1>
+    <div class="presente-area" id="area">
+      <button class="presente" id="presente"><span>🎁</span>Abra seu presente</button>
+    </div>
+    <details>
+      <summary>🧠 Ver diagnóstico do sistema especialista</summary>
+      <p class="caixa-info"><strong>${PERFIS[ordem[0]].laudo}</strong></p>
+      ${ordem.map(k=>{const pct=Math.round(total[k]/soma*100);return `<div class="traco"><strong>${PERFIS[k].nome}: ${pct}%</strong><div class="barra"><i style="width:${pct}%"></i></div></div>`}).join("")}
+      <p class="caixa-info"><strong>Como cheguei nisso:</strong><br>${respostas.map((r,n)=>`${n+1}. ${PERGUNTAS[n].opcoes[r].t}`).join("<br>")}</p>
+    </details>
+    <button class="btn sec" id="denovo">🔁 Jogar de novo</button>`);
+  document.getElementById("denovo").onclick=intro;
+  document.getElementById("presente").onclick=abrirPresente;
+  explodir(); chuva();
+}
+
+/* ============ PRESENTE ============
+   Para usar uma foto de vocês no lugar do desenho, troque "" por "foto.jpg"
+   e publique a foto junto com este arquivo, na mesma pasta. */
+const FOTO = "";
+
+function abrirPresente(){
+  const area=document.getElementById("area");
+  area.innerHTML=`<div class="revelado">${FOTO?`<img src="${FOTO}" alt="Presente da Giuliana">`:DESENHO}<h1 class="teamo">Te amo <span class="cor">❤️</span></h1></div>`;
+  explodir();
+  area.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function desenhar(){
+  const coracao=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14-4-8-18 0-9C8-18 14-4 0 8Z" fill="${c}"/>`;
+  const balao=(x,y,c)=>`<path d="M${x} ${y+48}q-18 30 4 62t-6 70" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="38" ry="48" fill="${c}"/><ellipse cx="${x-13}" cy="${y-18}" rx="8" ry="14" fill="#fff" opacity=".5"/>`;
+  const velas=[180,210,240,270,300].map((x,i)=>`<rect x="${x-5}" y="130" width="10" height="42" rx="3" fill="${["#2ec5ff","#ffd93d","#3ee08f","#ff8a3d","#8a4dff"][i]}"/><path d="M${x} 104q15 20 0 24q-15-4 0-24Z" fill="#ffd93d" stroke="#ff8a3d" stroke-width="3"/>`).join("");
+  const pontos=Array.from({length:50},(_,i)=>`<circle cx="${(i*97)%480}" cy="${(i*61)%420}" r="${2+i%3}" fill="${["#ffd93d","#fff","#3ee08f","#2ec5ff"][i%4]}"/>`).join("");
+  return `<svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bolo de aniversário com balões, corações e um controle de videogame">
+    <rect width="480" height="440" fill="#6d2fc4"/>${pontos}
+    ${balao(70,90,"#ff3d9a")}${balao(412,80,"#2ec5ff")}${balao(112,160,"#ffd93d")}${balao(372,165,"#3ee08f")}
+    ${velas}
+    <rect x="150" y="170" width="180" height="80" rx="18" fill="#ff8cc6"/>
+    <path d="M150 188q0-18 18-18h144q18 0 18 18v10q-15 22-30 0q-15 22-30 0q-15 22-30 0q-15 22-30 0q-15 22-30 0q-15 22-30 0Z" fill="#fff"/>
+    <rect x="115" y="245" width="250" height="95" rx="20" fill="#ff3d9a"/>
+    <path d="M115 265q0-20 20-20h210q20 0 20 20v8q-25 28-50 0q-25 28-50 0q-25 28-50 0q-25 28-50 0q-25 28-50 0Z" fill="#ffd93d"/>
+    ${coracao(165,310,1.4,"#fff")}${coracao(240,310,1.8,"#fff")}${coracao(315,310,1.4,"#fff")}
+    <ellipse cx="240" cy="343" rx="160" ry="12" fill="#fff"/>
+    <g transform="translate(24 322) rotate(-14)"><rect width="100" height="52" rx="26" fill="#2b1b4f" stroke="#fff" stroke-width="3"/><path d="M20 22h8v-8h9v8h8v9h-8v8h-9v-8h-8Z" fill="#2ec5ff"/><circle cx="70" cy="19" r="6" fill="#ff3d9a"/><circle cx="80" cy="33" r="6" fill="#3ee08f"/></g>
+    ${coracao(415,300,2,"#ff3d9a")}${coracao(445,345,1.2,"#ffd93d")}${coracao(55,270,1.3,"#ff8cc6")}
+    <text x="240" y="405" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-size="38" font-weight="800" fill="#fff">Parabéns, Giu!</text>
+  </svg>`;
+}
+const DESENHO = desenhar();
+
+/* ============ CONFETE ============ */
+const canvas=document.getElementById("confete"), ctx=canvas.getContext("2d");
+let pecas=[], animando=false, timerChuva=null;
+const TINTAS=["#ff3d9a","#ffd93d","#2ec5ff","#3ee08f","#8a4dff","#ff8a3d"];
+function ajustar(){canvas.width=innerWidth;canvas.height=innerHeight;}
+addEventListener("resize",ajustar); ajustar();
+function peca(x,y,vx,vy){return {x,y,vx,vy,w:6+Math.random()*8,g:Math.random()*6.3,v:(Math.random()-.5)*.3,cor:TINTAS[Math.random()*TINTAS.length|0]};}
+function explodir(){
+  [[0,innerHeight],[innerWidth,innerHeight],[innerWidth/2,innerHeight/2],[innerWidth*.2,innerHeight*.25],[innerWidth*.8,innerHeight*.25]]
+  .forEach(([x,y])=>{for(let i=0;i<70;i++){const a=Math.random()*6.283,f=3+Math.random()*11;pecas.push(peca(x,y,Math.cos(a)*f,Math.sin(a)*f-5));}});
+  animar();
+}
+function chuva(){
+  clearInterval(timerChuva);
+  timerChuva=setInterval(()=>{for(let i=0;i<5;i++)pecas.push(peca(Math.random()*innerWidth,-20,(Math.random()-.5)*2,1+Math.random()*2));animar();},120);
+}
+function pararConfete(){clearInterval(timerChuva);pecas=[];}
+function animar(){
+  if(animando)return; animando=true;
+  (function passo(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pecas=pecas.filter(p=>p.y<canvas.height+30);
+    for(const p of pecas){
+      p.vy=Math.min(p.vy+.18,3.5);p.vx*=.97;p.x+=p.vx;p.y+=p.vy;p.g+=p.v;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.g);ctx.fillStyle=p.cor;ctx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);ctx.restore();
+    }
+    if(pecas.length)requestAnimationFrame(passo);else animando=false;
+  })();
+}
+
+/* ============ FUNDO ANIMADO ============ */
+const FIGURAS=["🎈","🎉","⭐","💖","🎮","🧁","✨","🎁","👑"];
+for(let i=0;i<26;i++){
+  const s=document.createElement("span");
+  s.textContent=FIGURAS[i%FIGURAS.length];
+  s.style.cssText=`left:${(i*41)%100}%;font-size:${20+(i*7)%28}px;animation-duration:${8+(i*5)%11}s;animation-delay:-${(i*13)%17}s`;
+  document.getElementById("flutuantes").appendChild(s);
+}
+intro();
+</script>
+</body>
+</html>
